@@ -69,6 +69,7 @@ Optional settings:
 | `sync(streamCodec)` | syncs the value to all players that can see the entity, and to the entity itself if it's a player |
 | `sync(streamCodec, syncTarget)` | syncs to the given `SyncTarget` |
 | `copyOnDeath()` | keeps the value when a player dies and respawns |
+| `copyOnDeath(condition)` | keeps the value on death only if `condition` is true for the player that died |
 
 ### SyncTarget
 
@@ -83,8 +84,22 @@ After that, every `set`, `update` and `remove` on the server is sent right away.
 
 ### Respawn
 
-- **Death**: only types with `copyOnDeath()` are kept.
-- **Returning from the End**: every value is kept.
+- **Death**: only types with `copyOnDeath()` are kept, or with `copyOnDeath(condition)` if the condition is true.
+- **Returning from the End**: every value is kept, conditions are not checked.
+
+The condition receives the `ServerPlayer` that died, so it can check game rules, configs or the player itself:
+
+```java
+// only with the keepInventory game rule, like the vanilla inventory
+EntityDataType.builder(Mana.CODEC, new Mana(0, 100))
+        .copyOnDeath(player -> player.level().getGameRules().get(GameRules.KEEP_INVENTORY));
+
+// only if a config option is enabled
+EntityDataType.builder(Mana.CODEC, new Mana(0, 100))
+        .copyOnDeath(player -> MyConfig.keepManaOnDeath);
+```
+
+The condition is checked on every death, so a changed game rule or config applies right away.
 
 ## Notes
 
