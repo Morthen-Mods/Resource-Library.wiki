@@ -8,6 +8,7 @@ common code, and the library maps it to each loader.
 | [Registration](Registration) | Register items, blocks and anything else with one call for every loader |
 | [Networking](Networking) | Register payloads once, send them from common code |
 | [Entity Data](Entity-Data) | Attach data to entities, saved with the entity and optionally synced |
+| [Key Mappings](Key-Mappings) | Register client key mappings once, optionally with a press handler |
 | [Item Tooltip](Item-Tooltip) | Data component for extra tooltip lines on items |
 | [Crafting Remainder](Crafting-Remainder) | Items whose crafting remainder depends on the used stack |
 | [Loot Modifiers](Loot-Modifiers) | Add items to loot tables and change dropped stacks |
